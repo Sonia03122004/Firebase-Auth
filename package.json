@@ -8,6 +8,7 @@
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "firebase": "^12.3.0",
     "fs-extra": "^11.3.1",
     "lodash": "^4.17.21",
     "lucide-react": "^0.541.0",
@@ -19,12 +20,9 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build && npm run copy-docs",
+    "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "dev": "concurrently \"npm run start\" \"node server/server.js\"",
-    "copy-docs": "if exist docs (rmdir /s /q docs) && mkdir docs && xcopy build docs /s /e /y",
-    "clean": "if exist docs rmdir docs /s /q"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [

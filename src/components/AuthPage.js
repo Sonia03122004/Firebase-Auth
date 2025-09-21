@@ -1,6 +1,13 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Mail, Lock } from 'lucide-react';
+import { auth } from '../firebase'; // Import Firebase auth
+import { 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  updateProfile 
+} from 'firebase/auth';
 
 const AuthPage = ({ setIsAuthenticated }) => {
   const [isLogin, setIsLogin] = useState(true);
@@ -8,8 +15,6 @@ const AuthPage = ({ setIsAuthenticated }) => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-
-  const BACKEND_URL = "http://localhost:5000";
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -21,29 +26,20 @@ const AuthPage = ({ setIsAuthenticated }) => {
     setLoading(true);
     setMessage('');
 
-    const endpoint = isLogin ? `${BACKEND_URL}/api/auth/login` : `${BACKEND_URL}/api/auth/register`;
+    const { email, password, name } = formData;
 
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.msg || 'Authentication failed');
-      }
-
-      const data = await response.json();
-
       if (isLogin) {
-        localStorage.setItem('token', data.token);
+        // Firebase Login
+        await signInWithEmailAndPassword(auth, email, password);
         setIsAuthenticated(true);
         navigate('/');
       } else {
+        // Firebase Registration
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(userCredential.user, {
+          displayName: name,
+        });
         setMessage('User registered successfully! Please log in.');
         setIsLogin(true);
       }

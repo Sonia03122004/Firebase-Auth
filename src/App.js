@@ -11,7 +11,7 @@ import Chatbot from './components/Chatbot';
 import FloatingChatButton from './components/FloatingChatButton';
 import { ThemeContext, ThemeProvider } from './contexts/ThemeContext';
 import ThemeToggle from './components/ThemeToggle';
-
+import { auth } from './firebase'; // Import Firebase auth
 
 const App = () => {
   const { theme } = useContext(ThemeContext);
@@ -23,19 +23,30 @@ const App = () => {
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true); // Add loading state
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      setIsAuthenticated(true);
-    }
+    // Listen for auth state changes
+    const unsubscribe = auth.onAuthStateChanged(user => {
+      setIsAuthenticated(!!user);
+      setIsLoading(false); // Set loading to false once auth state is determined
+    });
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    setIsAuthenticated(false);
-    navigate('/');
+    auth.signOut().then(() => {
+      setIsAuthenticated(false);
+      navigate('/');
+    });
   };
+
+  // Render a loading indicator while checking auth state
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-pastel-light dark:bg-pastel-dark font-sans antialiased">
