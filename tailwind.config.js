@@ -7,13 +7,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'orange': '#FF8C00', // A nice shade of dark orange
+        'ivory': '#f2f1e8',
+        'dark-blue': '#050533',
         // --- Core Theme Colors ---
         'pastel-light': '#f2ede8ff', // Ivory: Primary background color for light mode.
-        'pastel-dark': '#050533',  // Dark Blue: Primary text color in light mode, and background for dark mode.
+        'pastel-dark': '#1C1C1C',  // Dark Blue: Primary text color in light mode, and background for dark mode.
         
         // --- Card & Section Colors ---
         'pastel-lavender': '#ff8559',  // Blue Grotto: Used for card backgrounds in light mode.
-        'pastel-purple': '#050533',  // Dark Blue: Used for card backgrounds and navigation in dark mode.
+        'pastel-purple': '#888888',  // Dark Blue: Used for card backgrounds and navigation in dark mode.
         'card-bg-light': '#f2f1e8',  // Ivory: Used for the "more information" card background in light mode.
         'card-bg-dark': '#0d698b',   // Blue Grotto: Used for the "more information" card background in dark mode.
         

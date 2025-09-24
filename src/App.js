@@ -123,7 +123,7 @@ const App = () => {
       )}
       <footer className="bg-pastel-dark text-pastel-light p-4 text-center text-sm">
         <p>
-          &copy; 2024 Mind Oasis. All rights reserved.
+          &copy; 2025 Mind Oasis. All rights reserved.
         </p>
       </footer>
     </div>

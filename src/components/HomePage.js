@@ -60,7 +60,7 @@ const HomePage = () => (
     </div>
 
     {/* Section for More Information */}
-    <div className="mt-10 p-8 bg-white dark:bg-pastel-purple rounded-xl shadow-lg border border-pastel-mint dark:border-pastel-light">
+    <div className="mt-10 p-8 bg-ivory dark:bg-pastel-purple rounded-xl shadow-lg border border-pastel-mint dark:border-pastel-light">
       <div className="flex justify-center mb-4">
         <Brain className="h-16 w-16 text-pastel-mint dark:text-white" />
       </div>
